@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="下载排班收入日历 Android 安装包。导入排班截图、统计工时和预估收入。">
+<title>排班收入日历 · Android 下载</title>
+<style>
+:root { color-scheme:light; --paper:#fcfdfb; --ink:#182c23; --quiet:#52655a; --green:#185940; --wash:#e9f2ea; --line:#dae5dd; --white:#fff; font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; }
+*, *::before, *::after { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65; }
+a { color:var(--green); text-underline-offset:.25em; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--green); outline-offset:5px; }
+.wrap { width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+header { border-bottom:1px solid var(--line); }
+header .wrap { min-height:70px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.brand { display:inline-flex; align-items:center; gap:11px; font-weight:750; text-decoration:none; color:var(--ink); }
+.brand-mark { width:31px; height:31px; display:grid; place-items:center; border-radius:8px; background:var(--green); color:var(--white); font-size:15px; }
+header nav a { font-size:14px; white-space:nowrap; }
+.hero { display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(34px,8vw,94px); align-items:center; padding:clamp(54px,8vw,108px) 0; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(39px,5.6vw,70px); letter-spacing:-.055em; line-height:1.17; font-weight:800; }
+.intro { margin-top:20px; max-width:26em; font-size:clamp(16px,2vw,19px); color:var(--quiet); }
+.download { display:inline-flex; gap:13px; align-items:center; justify-content:center; background:var(--green); color:var(--white); margin-top:30px; padding:12px 21px; min-height:52px; border-radius:8px; text-decoration:none; font-weight:700; }
+.download:hover { background:#124731; }
+.download-icon { font-size:21px; line-height:1; }
+.meta { margin-top:12px; color:var(--quiet); font-size:13px; }
+figure { margin:0; background:#edf4ee; border-radius:24px; padding:clamp(16px,3.3vw,37px); }
+.calendar { overflow:hidden; background:var(--white); border:1px solid var(--line); border-radius:14px; }
+.calendar-header { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:15px 18px 10px; }
+.calendar-header strong { font-size:19px; }
+.calendar-header span,figcaption { color:var(--quiet); font-size:12px; }
+.calendar-grid { padding:0 12px 12px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }
+.calendar-grid span { display:grid; place-items:center; min-height:32px; border-radius:6px; font-variant-numeric:tabular-nums; font-size:13px; }
+.calendar-grid .weekday,.calendar-grid .other { color:var(--quiet); }
+.calendar-grid .shift { background:var(--wash); color:var(--green); }
+.calendar-grid .current { color:var(--white); background:var(--green); font-weight:700; }
+figcaption { text-align:center; margin-top:9px; }
+.features { border-block:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); padding:25px 0; gap:26px; }
+.features h2 { font-size:17px; }
+.features p { color:var(--quiet); margin-top:4px; font-size:14px; }
+.install { padding:50px 0 58px; display:grid; grid-template-columns:1fr 2fr; gap:22px; }
+.install h2 { font-size:25px; }
+ol { margin:0 0 16px; padding-inline-start:1.3em; }
+li+li { margin-top:7px; }
+details { border-top:1px solid var(--line); padding-top:15px; }
+summary { color:var(--green); cursor:pointer; font-weight:650; }
+code { user-select:all; overflow-wrap:anywhere; display:block; padding:11px 13px; margin-top:10px; background:var(--wash); border-radius:7px; }
+footer { border-top:1px solid var(--line); padding:16px 0; color:var(--quiet); font-size:13px; }
+@media (max-width:740px) {
+ .wrap { width:calc(100% - 36px); }
+ .hero,.install { grid-template-columns:1fr; }
+ .hero { padding:44px 0 36px; gap:28px; }
+ .features { grid-template-columns:1fr; gap:17px; }
+ .install { padding:32px 0 42px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">班</span>排班收入日历</a>
+    <nav aria-label="页面导航"><a href="#install">安装说明</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">排班收入日历</h1>
+      <p class="intro">把排班截图导入日历，查每天上什么班、做了多少工时，按自己的时薪规则估算收入。</p>
+      <a class="download" href="https://github.com/Aemiser/shift-income-calendar-download/releases/download/v1.0.0/shift-income-calendar-1.0.0.apk" download="排班收入日历-1.0.0.apk"><span class="download-icon" aria-hidden="true">↓</span>下载 Android 安装包</a>
+      <p class="meta">版本 1.0.0 · 56.9 MB · Android 8.0 及以上</p>
+    </div>
+    <figure aria-label="排班日历示意">
+      <div class="calendar" aria-hidden="true">
+        <div class="calendar-header"><strong>2026 年 12 月</strong><span>排班日历</span></div>
+        <div class="calendar-grid"><span class="weekday">一</span><span class="weekday">二</span><span class="weekday">三</span><span class="weekday">四</span><span class="weekday">五</span><span class="weekday">六</span><span class="weekday">日</span><span class="other">30</span><span>1</span><span class="shift">2</span><span>3</span><span class="shift">4</span><span>5</span><span>6</span><span>7</span><span class="shift">8</span><span>9</span><span class="shift">10</span><span>11</span><span>12</span><span class="shift">13</span><span>14</span><span class="shift">15</span><span class="current">16</span><span>17</span><span class="shift">18</span><span>19</span><span>20</span><span>21</span><span class="shift">22</span><span>23</span><span class="shift">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="shift">29</span><span class="shift">30</span><span>31</span><span class="other">1</span><span class="other">2</span><span class="other">3</span></div>
+      </div>
+      <figcaption>绿色日期表示已录入班次</figcaption>
+    </figure>
+  </section>
+  <section class="features" aria-label="主要功能">
+    <div><h2>导入排班截图</h2><p>识别月历里的上下班时间，核对后保存。</p></div>
+    <div><h2>汇总工时和收入</h2><p>按日期范围查看，支持导出 CSV。</p></div>
+    <div><h2>记录保存在本机</h2><p>无需注册，可通过备份恢复换机。</p></div>
+  </section>
+  <section class="install" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">安装与升级</h2>
+    <div>
+      <ol>
+        <li>在 Android 手机上下载 APK，然后在下载列表中打开它。</li>
+        <li>如果系统提示需要授权，在设置中允许当前浏览器或文件管理器安装应用，再返回安装。</li>
+        <li>已安装旧版时，先在 App 设置中备份，然后打开新版 APK 覆盖安装。</li>
+      </ol>
+      <details>
+        <summary>查看安装包 SHA-256</summary>
+        <code>80889a784af66140b64b029609e5d9f8cdd2d5ba6c0f53dc4c1ad892dacf9975</code>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">排班收入日历</div></footer>
+</body>
+</html>
