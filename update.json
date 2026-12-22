@@ -1,0 +1,8 @@
+{
+  "package": "com.example.shiftincome",
+  "versionName": "1.2.0",
+  "versionCode": 3,
+  "sha256": "8f40e24d81be22d598d54dca6c68ef34e9cfed0a8f40aba203d233dd876219ef",
+  "bytes": 56927780,
+  "notes": "新增每日工作证明、多图查看、图片备份恢复，以及应用内检查和下载更新。"
+}
