@@ -22,6 +22,10 @@ h1,h2,p { margin:0; }
 h1 { font-size:clamp(39px,5.6vw,70px); letter-spacing:-.055em; line-height:1.17; font-weight:800; }
 .intro { margin-top:20px; max-width:26em; font-size:clamp(16px,2vw,19px); color:var(--quiet); }
 .download { display:inline-flex; gap:13px; align-items:center; justify-content:center; background:var(--green); color:var(--white); margin-top:30px; padding:12px 21px; min-height:52px; border-radius:8px; text-decoration:none; font-weight:700; }
+button.download { border:0; cursor:pointer; font:inherit; font-weight:700; }
+button[hidden] { display:none; }
+button:disabled { opacity:.72; cursor:progress; }
+.links { display:flex; flex-wrap:wrap; gap:18px; margin-top:14px; font-size:15px; }
 .download:hover { background:#124731; }
 .download-icon { font-size:21px; line-height:1; }
 .meta { margin-top:12px; color:var(--quiet); font-size:13px; }
@@ -68,8 +72,13 @@ footer { border-top:1px solid var(--line); padding:16px 0; color:var(--quiet); f
     <div>
       <h1 id="title">排班收入日历</h1>
       <p class="intro">把排班截图导入日历，查每天上什么班、做了多少工时，按自己的时薪规则估算收入。</p>
-      <a class="download" href="https://github.com/Aemiser/shift-income-calendar-download/releases/download/v1.2.1/shift-income-calendar-1.2.1.apk" download="排班收入日历-1.2.1.apk"><span class="download-icon" aria-hidden="true">↓</span>下载 Android 安装包</a>
-      <p class="meta">版本 1.2.1 · 56.9 MB · Android 8.0 及以上</p>
+      <button class="download" id="fast" hidden>↓　加速下载安装包</button>
+      <p class="meta" id="status" role="status" hidden>使用本站和 GH-Proxy 镜像，下载完成后自动校验。</p>
+      <div class="links">
+        <a id="direct" href="./downloads/shift-income-calendar-1.2.2.apk" download="排班收入日历-1.2.2.apk">本站直下</a>
+        <a id="original" href="https://github.com/Aemiser/shift-income-calendar-download/releases/download/v1.2.2/shift-income-calendar-1.2.2.apk">GitHub 备用下载</a>
+      </div>
+      <p class="meta">版本 1.2.2 · 56.9 MB · Android 8.0 及以上</p>
     </div>
     <figure aria-label="排班日历示意">
       <div class="calendar" aria-hidden="true">
@@ -94,11 +103,76 @@ footer { border-top:1px solid var(--line); padding:16px 0; color:var(--quiet); f
       </ol>
       <details>
         <summary>查看安装包 SHA-256</summary>
-        <code>f8dd41dcee7de4803d8af8a3224d966d0bf292dfac0618836e9a266f04bc4716</code>
+        <code>50c5de6420fb07f7fb7c15bd7e4c3d24b5e299f1614924548eafc21d6b530c93</code>
       </details>
     </div>
   </section>
 </main>
 <footer><div class="wrap">排班收入日历</div></footer>
+<script>
+const button = document.querySelector('#fast');
+const statusLine = document.querySelector('#status');
+const direct = document.querySelector('#direct');
+if (window.crypto?.subtle && window.AbortController && window.fetch) {
+  button.hidden = statusLine.hidden = false;
+  button.onclick = async () => {
+    const total = 56927780, step = 4 * 1024 * 1024;
+    const sources = [direct.href, 'https://gh-proxy.org/' + document.querySelector('#original').href];
+    const output = new Uint8Array(total);
+    let cursor = 0, completed = 0, stopped = false;
+    button.disabled = true;
+    statusLine.textContent = '正在连接下载线路，请保持页面打开…';
+    async function worker(line) {
+      while (!stopped && cursor < total) {
+        const start = cursor;
+        cursor += step;
+        const end = Math.min(total,cursor) - 1;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const abort = new AbortController();
+          const timer = setTimeout(() => abort.abort(), 30000);
+          try {
+            const response = await fetch(sources[line], {
+              headers: {Range: 'bytes=' + start + '-' + end},
+              signal: abort.signal, credentials:'omit', referrerPolicy:'no-referrer'
+            });
+            if (response.status !== 206 || response.headers.get('Content-Range') !== 'bytes ' + start + '-' + end + '/' + total) {
+              abort.abort();
+              throw Error('Range');
+            }
+            const block = await response.arrayBuffer();
+            if (block.byteLength !== end - start + 1) throw Error('Size');
+            if (stopped) return;
+            output.set(new Uint8Array(block), start);
+            completed += block.byteLength;
+            statusLine.textContent = '已下载 ' + Math.floor(completed * 100 / total) + '% · 请保持页面打开';
+            break;
+          } catch (e) {
+            if (attempt || stopped) throw e;
+            line = 1 - line;
+          } finally { clearTimeout(timer); }
+        }
+      }
+    }
+    try {
+      await Promise.all([worker(0),worker(1),worker(0)]);
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',output));
+      if (Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('') !== document.querySelector('code').textContent.trim()) throw Error('Digest');
+      const save = document.createElement('a');
+      save.href = URL.createObjectURL(new Blob([output],{type:'application/vnd.android.package-archive'}));
+      save.download = direct.download;
+      save.textContent = '保存已校验的安装包';
+      statusLine.replaceChildren(save);
+      save.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(save.href);
+        if (save.isConnected) statusLine.textContent = '请在下载列表查看，或使用本站直下。';
+      }, 180000);
+    } catch (e) {
+      stopped = true;
+      statusLine.textContent = '加速下载或校验失败，请改用下方直链。';
+    } finally { button.disabled = false; }
+  };
+}
+</script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
   "package": "com.example.shiftincome",
-  "versionName": "1.2.1",
-  "versionCode": 4,
-  "sha256": "f8dd41dcee7de4803d8af8a3224d966d0bf292dfac0618836e9a266f04bc4716",
-  "bytes": 56927784,
-  "notes": "手动录入和截图校对时，点击时间即可用数字键盘编辑。输入 830 或 0830 均表示 08:30，仍可切换表盘。下班时间支持 24:00。"
+  "versionName": "1.2.2",
+  "versionCode": 5,
+  "sha256": "50c5de6420fb07f7fb7c15bd7e4c3d24b5e299f1614924548eafc21d6b530c93",
+  "bytes": 56927780,
+  "notes": "优化更新下载，支持多线路并行、失败自动切换及分段续传。升级到此版后生效。"
 }
